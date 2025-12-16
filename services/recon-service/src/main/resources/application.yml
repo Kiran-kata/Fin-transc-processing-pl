@@ -1,0 +1,32 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: recon-service
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ledger
+    username: app
+    password: app
+
+cassandra:
+  contactPoints: localhost:9042
+  keyspace: fintech
+  localDatacenter: datacenter1
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: recon-service
+      auto-offset-reset: earliest
+
+topics:
+  transactionsDlq: transactions.dlq
+  transactionsIncoming: transactions.incoming
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus

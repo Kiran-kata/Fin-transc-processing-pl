@@ -1,0 +1,30 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: fraud-service
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: fraud-service
+      auto-offset-reset: earliest
+    producer:
+      acks: all
+      properties:
+        enable.idempotence: true
+
+topics:
+  transactionsIncoming: transactions.incoming
+  fraudDecisions: fraud.decisions
+
+fraudRules:
+  highAmountThreshold: 5000
+  reviewAmountThreshold: 1500
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
